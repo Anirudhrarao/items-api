@@ -20,6 +20,7 @@ def test_create_item_without_name_returns_400(client):
 
     assert response.status_code == 400
 
+
 def test_list_items_starts_empty(client):
     response = client.get("/items")
 
@@ -41,6 +42,7 @@ def test_get_missing_item_returns_404(client):
 
     assert response.status_code == 404
 
+
 def test_update_item(client):
     client.post("/items", json={"name": "Pen", "price": 10})
 
@@ -54,6 +56,7 @@ def test_update_missing_item_returns_404(client):
     response = client.put("/items/999", json={"name": "X"})
 
     assert response.status_code == 404
+
 
 def test_delete_item(client):
     client.post("/items", json={"name": "Pen"})
