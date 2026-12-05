@@ -35,4 +35,26 @@ def create_app():
             return jsonify(error="item not found"), 404
         return jsonify(item)
 
+    @app.put("/items/<int:item_id>")
+    def update_item(item_id):
+        item = items.get(item_id)
+        if item is None:
+            return jsonify(error="item not found"), 404
+
+        data = request.get_json(silent=True) or {}
+        name = data.get("name", item["name"])
+        if not name or not isinstance(name, str):
+            return jsonify(error="name must be non-empty text"), 400
+
+        item["name"] = name.strip()
+        item["price"] = data.get("price", item["price"])
+        return jsonify(item)
+
+    @app.delete("/items/<int:item_id>")
+    def delete_item(item_id):
+        if item_id not in items:
+            return jsonify(error="item not found"), 404
+        del items[item_id]
+        return "", 204
+
     return app
