@@ -24,4 +24,15 @@ def create_app():
         items[item_id] = item
         return jsonify(item), 201
 
+    @app.get("/items")
+    def list_items():
+        return jsonify(list(items.values()))
+
+    @app.get("/items/<int:item_id>")
+    def get_item(item_id):
+        item = items.get(item_id)
+        if item is None:
+            return jsonify(error="item not found"), 404
+        return jsonify(item)
+
     return app

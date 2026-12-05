@@ -19,3 +19,24 @@ def test_create_item_without_name_returns_400(client):
     response = client.post("/items", json={"price": 10})
 
     assert response.status_code == 400
+
+def test_list_items_starts_empty(client):
+    response = client.get("/items")
+
+    assert response.status_code == 200
+    assert response.get_json() == []
+
+
+def test_get_item(client):
+    client.post("/items", json={"name": "Pen"})
+
+    response = client.get("/items/1")
+
+    assert response.status_code == 200
+    assert response.get_json()["name"] == "Pen"
+
+
+def test_get_missing_item_returns_404(client):
+    response = client.get("/items/999")
+
+    assert response.status_code == 404
